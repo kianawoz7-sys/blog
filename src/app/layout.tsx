@@ -3,6 +3,7 @@ import { Alegreya, Alegreya_SC, Alegreya_Sans } from "next/font/google";
 import "./globals.css";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
+import { Tiles } from "@/components/ui/tiles";
 
 const alegreya = Alegreya({
   subsets: ["latin"],
@@ -45,11 +46,16 @@ export default function RootLayout({
       className={`${alegreya.variable} ${alegreyaSC.variable} ${alegreyaSans.variable}`}
     >
       <body>
+        <div className="site-bg-tiles" aria-hidden="true">
+          <Tiles tileSize="md" />
+        </div>
         <a className="skip-link" href="#main">
           Lewati ke isi utama
         </a>
         <SiteHeader />
-        <main id="main">{children}</main>
+        <main id="main" className="site-main">
+          {children}
+        </main>
         <SiteFooter />
       </body>
     </html>

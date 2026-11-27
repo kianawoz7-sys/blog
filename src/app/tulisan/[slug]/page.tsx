@@ -62,7 +62,7 @@ export default async function ArticlePage({
               <span>Kembali ke beranda</span>
             </Link>
             <span aria-hidden="true">/</span>
-            <Link href="/#arsip-tulisan" className="article-breadcrumb__link">
+            <Link href="/arsip" className="article-breadcrumb__link">
               {article.rubric}
             </Link>
           </nav>

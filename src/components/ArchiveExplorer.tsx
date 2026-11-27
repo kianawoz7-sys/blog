@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { Search } from "lucide-react";
 import { ARTICLES, RUBRIC_OPTIONS } from "@/data/articles";
 import { ArticleListCard } from "@/components/ArticleListCard";
 
@@ -35,7 +36,7 @@ export function ArchiveExplorer() {
 
   return (
     <div>
-      <div className="filter-controls">
+      <div className="archive-bar">
         <div className="rubric-tabs" role="group" aria-label="Filter berdasarkan rubrik">
           {RUBRIC_OPTIONS.map((rubric) => (
             <button
@@ -56,7 +57,7 @@ export function ArchiveExplorer() {
           </label>
           <select
             id="archive-year-select"
-            className="field-select"
+            className="archive-select"
             value={selectedYear}
             onChange={(e) => setSelectedYear(e.target.value)}
           >
@@ -68,23 +69,31 @@ export function ArchiveExplorer() {
             ))}
           </select>
 
-          <label htmlFor="archive-keyword-input" className="visually-hidden">
-            Saring kata kunci arsip
-          </label>
-          <input
-            id="archive-keyword-input"
-            type="search"
-            className="field-input archive-keyword-input"
-            placeholder="Saring judul atau penulis…"
-            value={keyword}
-            onChange={(e) => setKeyword(e.target.value)}
-          />
+          <div className="archive-search-wrap">
+            <Search
+              size={16}
+              strokeWidth={1.5}
+              aria-hidden="true"
+              className="archive-search-wrap__icon"
+            />
+            <label htmlFor="archive-keyword-input" className="visually-hidden">
+              Saring kata kunci arsip
+            </label>
+            <input
+              id="archive-keyword-input"
+              type="search"
+              className="archive-search-input"
+              placeholder="Cari judul, tokoh, tempat…"
+              value={keyword}
+              onChange={(e) => setKeyword(e.target.value)}
+            />
+          </div>
         </div>
       </div>
 
       <div className="archive-status">
         <p className="archive-status__count">
-          Menampilkan {filtered.length} dari {ARTICLES.length} tulisan arsip pilihan
+          Menampilkan {filtered.length} dari {ARTICLES.length} tulisan
         </p>
         {isFiltered && (
           <button

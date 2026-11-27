@@ -10,9 +10,9 @@ export function SiteFooter() {
             <Link
               href="/"
               className="footer-wordmark"
-              aria-label="Banjoemas.com Beranda"
+              aria-label="Banjoemas Beranda"
             >
-              BANJOEMAS.COM
+              BANJOEMAS
             </Link>
             <p className="footer-desc">
               Weblog sejarah lokal dan warisan budaya Banyumas Raya yang dikelola
@@ -28,19 +28,19 @@ export function SiteFooter() {
             <h2 className="footer-heading">Rubrik arsip</h2>
             <ul className="footer-list">
               <li>
-                <Link href="/#arsip-tulisan">Kabar Heritage</Link>
+                <Link href="/arsip">Kabar Heritage</Link>
               </li>
               <li>
-                <Link href="/#arsip-tulisan">Sejarah Kota</Link>
+                <Link href="/arsip">Sejarah Kota</Link>
               </li>
               <li>
-                <Link href="/#arsip-tulisan">Tokoh Banyumas</Link>
+                <Link href="/arsip">Tokoh Banyumas</Link>
               </li>
               <li>
-                <Link href="/#arsip-tulisan">Pabrik Gula</Link>
+                <Link href="/arsip">Pabrik Gula</Link>
               </li>
               <li>
-                <Link href="/#arsip-tulisan">Sejarah Pembangunan</Link>
+                <Link href="/arsip">Sejarah Pembangunan</Link>
               </li>
             </ul>
           </div>
@@ -52,14 +52,10 @@ export function SiteFooter() {
                 <Link href="/">Beranda</Link>
               </li>
               <li>
-                <Link href="/tulisan/sejarah-hotel-besar-purwokerto">
-                  Hotel Besar Purwokerto
-                </Link>
+                <Link href="/arsip">Arsip Tulisan</Link>
               </li>
               <li>
-                <Link href="/tulisan/nopia-dan-mini-nopia-jejak-akulturasi-budaya">
-                  Gastronomi Nopia
-                </Link>
+                <Link href="/linimasa">Linimasa Sejarah</Link>
               </li>
               <li>
                 <Link href="/rumah-arsip">Rumah Arsip Banjoemas</Link>

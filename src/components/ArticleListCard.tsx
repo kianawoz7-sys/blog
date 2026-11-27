@@ -17,7 +17,7 @@ export function ArticleListCard({ article }: { article: Article }) {
       </div>
 
       <div className="article-card__body">
-        <span className="article-card__rubric">{article.rubric}</span>
+        <span className="rubric-pill">{article.rubric}</span>
         <h3 className="article-card__title">{article.title}</h3>
         <p className="article-card__meta">
           <time dateTime={article.published}>{article.year}</time>

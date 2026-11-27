@@ -122,7 +122,7 @@ export default function RumahArsipPage() {
                     <span>Buka titik lokasi di Google Maps</span>
                     <ExternalLink size={15} strokeWidth={1.5} aria-hidden="true" />
                   </a>
-                  <Link href="/#arsip-tulisan" className="editorial-link">
+                  <Link href="/arsip" className="editorial-link">
                     Baca arsip tulisan
                   </Link>
                 </div>
