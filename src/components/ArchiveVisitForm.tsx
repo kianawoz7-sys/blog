@@ -35,23 +35,10 @@ export function ArchiveVisitForm() {
       data-endpoint=""
       noValidate
       onSubmit={handleSubmit}
-      style={{
-        display: "flex",
-        flexDirection: "column",
-        gap: "var(--space-md)",
-      }}
+      className="editorial-form"
     >
       <div>
-        <label
-          htmlFor="visit-name"
-          style={{
-            display: "block",
-            fontFamily: "var(--font-display)",
-            fontSize: "var(--text-sm)",
-            fontWeight: 600,
-            marginBottom: "var(--space-2xs)",
-          }}
-        >
+        <label htmlFor="visit-name" className="form-label">
           Nama lengkap atau instansi
         </label>
         <input
@@ -59,8 +46,7 @@ export function ArchiveVisitForm() {
           name="visitorName"
           type="text"
           autoComplete="name"
-          className="field-input"
-          style={{ width: "100%", minHeight: "48px" }}
+          className="field-input field-input--full"
           value={visitorName}
           onChange={(e) => setVisitorName(e.target.value)}
           aria-invalid={Boolean(error && visitorName.trim().length < 2)}
@@ -69,24 +55,14 @@ export function ArchiveVisitForm() {
       </div>
 
       <div>
-        <label
-          htmlFor="visit-contact"
-          style={{
-            display: "block",
-            fontFamily: "var(--font-display)",
-            fontSize: "var(--text-sm)",
-            fontWeight: 600,
-            marginBottom: "var(--space-2xs)",
-          }}
-        >
+        <label htmlFor="visit-contact" className="form-label">
           Nomor WhatsApp atau surel
         </label>
         <input
           id="visit-contact"
           name="contact"
           type="text"
-          className="field-input"
-          style={{ width: "100%", minHeight: "48px" }}
+          className="field-input field-input--full"
           value={contact}
           onChange={(e) => setContact(e.target.value)}
           aria-invalid={Boolean(error && contact.trim().length < 6)}
@@ -95,28 +71,14 @@ export function ArchiveVisitForm() {
       </div>
 
       <div>
-        <label
-          htmlFor="visit-topic"
-          style={{
-            display: "block",
-            fontFamily: "var(--font-display)",
-            fontSize: "var(--text-sm)",
-            fontWeight: 600,
-            marginBottom: "var(--space-2xs)",
-          }}
-        >
+        <label htmlFor="visit-topic" className="form-label">
           Koleksi atau topik riset yang dicari
         </label>
         <textarea
           id="visit-topic"
           name="topic"
           rows={3}
-          className="field-input"
-          style={{
-            width: "100%",
-            paddingBlock: "var(--space-sm)",
-            lineHeight: 1.55,
-          }}
+          className="field-input field-textarea"
           placeholder="Contoh: peta Purwokerto era 1920an atau arsip pabrik gula Klampok…"
           value={topic}
           onChange={(e) => setTopic(e.target.value)}
@@ -130,11 +92,8 @@ export function ArchiveVisitForm() {
           Ajukan jadwal kunjungan
         </button>
         <p
-          className="form-helper"
+          className={error ? "form-helper form-helper--error" : "form-helper"}
           aria-live="polite"
-          style={{
-            color: error ? "var(--color-error)" : "var(--color-ink-2)",
-          }}
         >
           {error || notice}
         </p>

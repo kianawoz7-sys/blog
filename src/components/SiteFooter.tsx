@@ -6,34 +6,19 @@ export function SiteFooter() {
     <footer className="site-footer">
       <div className="container">
         <div className="footer-grid">
-          <div style={{ display: "flex", flexDirection: "column", gap: "var(--space-sm)" }}>
+          <div className="footer-brand-col">
             <Link
               href="/"
               className="footer-wordmark"
-              style={{ textDecoration: "none" }}
               aria-label="Banjoemas.com Beranda"
             >
               BANJOEMAS.COM
             </Link>
-            <p
-              style={{
-                fontSize: "var(--text-sm)",
-                color: "var(--color-mast-muted)",
-                lineHeight: 1.6,
-                maxWidth: "40ch",
-              }}
-            >
+            <p className="footer-desc">
               Weblog sejarah lokal dan warisan budaya Banyumas Raya yang dikelola
               secara nirlaba oleh Banjoemas History Heritage Community sejak 2009.
             </p>
-            <p
-              style={{
-                fontFamily: "var(--font-display)",
-                fontSize: "var(--text-xs)",
-                color: "var(--color-mast-muted)",
-                maxWidth: "42ch",
-              }}
-            >
+            <p className="footer-note">
               Kami menggunakan istilah Banyumasan sebagai penghormatan atas jati diri
               bahasa dan sejarah eks-Karesidenan Banyumas.
             </p>

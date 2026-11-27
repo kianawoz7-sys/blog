@@ -1,77 +1,77 @@
 :root {
-  --space-3xs: 2px;
-  --space-2xs: 4px;
-  --space-xs: 8px;
-  --space-sm: 12px;
-  --space-md: 16px;
-  --space-lg: 24px;
-  --space-xl: 40px;
-  --space-2xl: 64px;
-  --space-3xl: 96px;
-  --space-4xl: 144px;
+  /* Warna — DESIGN.md §2 */
+  --paper: #FAF8F4;
+  --panel: #F2EFEA;
+  --ink: #1F2933;
+  --muted: #52606D;
+  --line: #D9D4CB;
+  --brick: #B5432A;
+  --brick-dark: #8F3320;
+  --overlay-from: rgba(15, 18, 22, 0.88);
+  --overlay-to: rgba(15, 18, 22, 0);
+  --on-dark: #FFFFFF;
 
-  --text-xs: 0.8125rem;
-  --text-sm: 0.9375rem;
-  --text-md: 1.0625rem;
-  --text-lg: 1.25rem;
-  --text-xl: 1.5625rem;
-  --text-2xl: 1.953rem;
-  --text-3xl: 2.441rem;
-  --text-display-s: clamp(2rem, 3vw + 0.75rem, 3.25rem);
-  --text-display: clamp(2.5rem, 4vw + 0.75rem, 4.25rem);
-  --text-section: clamp(2.5rem, 2.2vw + 1.1rem, 3.25rem);
-  --text-title: clamp(1.25rem, 0.7vw + 0.9rem, 1.5625rem);
-  --text-lead: clamp(1.125rem, 0.35vw + 1rem, 1.3125rem);
+  /* Tipografi — DESIGN.md §3 */
+  --font-serif: var(--font-alegreya), Georgia, serif;
+  --font-sc: var(--font-alegreya-sc), Georgia, serif;
+  --font-sans: var(--font-alegreya-sans), sans-serif;
 
-  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-  --ease-in: cubic-bezier(0.7, 0, 0.84, 0);
-  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
-  --dur-micro: 120ms;
-  --dur-short: 220ms;
-  --dur-long: 420ms;
+  /* Skala tipografi mobile (< 768px) — DESIGN.md §3 */
+  --size-hero: 34px;
+  --leading-hero: 1.1;
+  --size-h1: 32px;
+  --leading-h1: 1.15;
+  --size-h2: 28px;
+  --leading-h2: 1.2;
+  --size-h3: 22px;
+  --leading-h3: 1.3;
+  --size-body: 18px;
+  --leading-body: 1.7;
+  --size-small: 15px;
+  --leading-small: 1.5;
+  --size-label: 13px;
+  --leading-label: 1.2;
+  --tracking-label: 0.12em;
 
-  --color-paper: oklch(98.2% 0.005 78);
-  --color-paper-2: oklch(94.8% 0.009 78);
-  --color-paper-3: oklch(92.4% 0.013 162);
-  --color-ink: oklch(19.5% 0.012 58);
-  --color-ink-2: oklch(37% 0.012 58);
-  --color-muted: oklch(46.5% 0.012 58);
-  --color-rule: oklch(85.5% 0.010 72);
+  --text-hero: var(--size-hero);
+  --text-h1: var(--size-h1);
+  --text-h2: var(--size-h2);
+  --text-h3: var(--size-h3);
+  --text-body: var(--size-body);
+  --text-small: var(--size-small);
+  --text-label: var(--size-label);
 
-  --color-mast-bg: oklch(17.5% 0.012 58);
-  --color-mast-ink: oklch(95.5% 0.006 78);
-  --color-mast-muted: oklch(73% 0.010 78);
-  --color-mast-rule: oklch(31% 0.012 58);
+  /* Skala spacing — DESIGN.md §4 (hanya 4, 8, 12, 16, 24, 32, 48, 64, 96) */
+  --space-4: 4px;
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --space-48: 48px;
+  --space-64: 64px;
+  --space-96: 96px;
 
-  --color-pine: oklch(27% 0.048 162);
-  --color-pine-ink: oklch(96.5% 0.006 162);
+  /* Layout, bentuk, bayangan — DESIGN.md §4 */
+  --container: 1120px;
+  --gutter: var(--space-16);
+  --gap-columns: var(--space-16);
+  --section-gap-s: var(--space-64);
+  --section-gap: var(--space-64);
+  --section-gap-l: var(--space-96);
+  --banner-height: var(--space-64);
+  --radius-none: 0px;
+  --radius-button: 2px;
+  --rule-hair: 1px;
+  --shadow-photo: 0 6px 18px rgba(0, 0, 0, 0.12);
 
-  --color-accent: oklch(47.5% 0.115 58);
-  --color-accent-hover: oklch(40.5% 0.115 58);
-  --color-accent-ink: oklch(98.5% 0.004 78);
-  --color-focus: oklch(47.5% 0.18 58);
-  --color-error: oklch(49% 0.18 27);
-  --color-success: oklch(44% 0.11 154);
+  /* Gerak — DESIGN.md §7 */
+  --ease-out: ease-out;
+  --dur-micro: 200ms;
+  --dur-short: 250ms;
+  --dur-long: 400ms;
 
-  --color-scrim-strong: oklch(14% 0.010 58 / 0.88);
-  --color-scrim-mid: oklch(14% 0.010 58 / 0.48);
-  --color-scrim-soft: oklch(14% 0.010 58 / 0.08);
-  --color-backdrop: oklch(14% 0.010 58 / 0.78);
-  --shadow-divider: 0 0 0 1px oklch(19.5% 0.012 58 / 0.45);
-  --shadow-card: 0 1px 2px oklch(19.5% 0.012 58 / 0.06);
-
-  --font-display: "Rethink Sans", ui-sans-serif, system-ui, sans-serif;
-  --font-body: "Source Serif 4", Georgia, Cambria, serif;
-  --font-outlier: "Castoro", Georgia, serif;
-
-  --container: 1380px;
-  --gutter: 56px;
-  --gap-columns: 32px;
-  --section-gap-s: 120px;
-  --section-gap: 136px;
-  --section-gap-l: 160px;
-  --banner-height: 68px;
-
+  /* Z-index */
   --z-base: 1;
   --z-raised: 10;
   --z-dropdown: 100;
@@ -81,9 +81,82 @@
   --z-toast: 500;
   --z-tooltip: 600;
 
-  --radius-card: 3px;
-  --radius-input: 3px;
-  --radius-pill: 999px;
-  --rule-hair: 1px;
-  --tracking-display: -0.025em;
+  /* Pemetaan alias lama ke token DESIGN.md (untuk gaya inline yang belum direstrukturisasi) */
+  --space-3xs: var(--space-4);
+  --space-2xs: var(--space-4);
+  --space-xs: var(--space-8);
+  --space-sm: var(--space-12);
+  --space-md: var(--space-16);
+  --space-lg: var(--space-24);
+  --space-xl: var(--space-32);
+  --space-2xl: var(--space-64);
+  --space-3xl: var(--space-96);
+  --space-4xl: var(--space-96);
+
+  --text-xs: var(--text-label);
+  --text-sm: var(--text-small);
+  --text-md: var(--text-body);
+  --text-lg: var(--text-h3);
+  --text-xl: var(--text-h3);
+  --text-2xl: var(--text-h2);
+  --text-3xl: var(--text-h1);
+  --text-display-s: var(--text-h1);
+  --text-display: var(--text-hero);
+  --text-section: var(--text-h2);
+  --text-title: var(--text-h3);
+  --text-lead: var(--text-body);
+
+  --color-paper: var(--paper);
+  --color-paper-2: var(--panel);
+  --color-paper-3: var(--panel);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--muted);
+  --color-muted: var(--muted);
+  --color-rule: var(--line);
+  --color-mast-bg: var(--ink);
+  --color-mast-ink: var(--on-dark);
+  --color-mast-muted: var(--line);
+  --color-mast-rule: var(--muted);
+  --color-pine: var(--ink);
+  --color-pine-ink: var(--on-dark);
+  --color-accent: var(--brick);
+  --color-accent-hover: var(--brick-dark);
+  --color-accent-ink: var(--on-dark);
+  --color-focus: var(--brick);
+  --color-error: var(--brick-dark);
+  --color-scrim-strong: var(--overlay-from);
+  --color-scrim-soft: var(--overlay-to);
+  --color-backdrop: var(--overlay-from);
+  --shadow-divider: none;
+
+  --font-display: var(--font-sans);
+  --font-body: var(--font-serif);
+  --font-outlier: var(--font-sc);
+
+  --radius-card: var(--radius-none);
+  --radius-input: var(--radius-button);
+  --radius-pill: var(--radius-button);
+  --tracking-display: 0em;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --size-hero: 64px;
+    --leading-hero: 1.05;
+    --size-h1: 48px;
+    --leading-h1: 1.1;
+    --size-h2: 36px;
+    --leading-h2: 1.2;
+    --size-h3: 26px;
+    --leading-h3: 1.3;
+    --size-body: 20px;
+    --leading-body: 1.75;
+    --size-small: 16px;
+    --leading-small: 1.5;
+
+    --gap-columns: var(--space-32);
+    --section-gap-s: var(--space-96);
+    --section-gap: var(--space-96);
+    --section-gap-l: var(--space-96);
+  }
 }

@@ -1,7 +1,32 @@
 import type { Metadata } from "next";
+import { Alegreya, Alegreya_SC, Alegreya_Sans } from "next/font/google";
 import "./globals.css";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
+
+const alegreya = Alegreya({
+  subsets: ["latin"],
+  weight: ["400", "500", "700"],
+  style: ["normal", "italic"],
+  variable: "--font-alegreya",
+  display: "swap",
+});
+
+const alegreyaSC = Alegreya_SC({
+  subsets: ["latin"],
+  weight: "700",
+  style: "normal",
+  variable: "--font-alegreya-sc",
+  display: "swap",
+});
+
+const alegreyaSans = Alegreya_Sans({
+  subsets: ["latin"],
+  weight: ["400", "500", "700"],
+  style: "normal",
+  variable: "--font-alegreya-sans",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   title: "Banjoemas.com | Weblog Sejarah Lokal dan Arsip Banyumas Raya",
@@ -15,19 +40,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="id">
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link
-          rel="preconnect"
-          href="https://fonts.gstatic.com"
-          crossOrigin="anonymous"
-        />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Castoro&family=Rethink+Sans:wght@600;700&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap"
-          rel="stylesheet"
-        />
-      </head>
+    <html
+      lang="id"
+      className={`${alegreya.variable} ${alegreyaSC.variable} ${alegreyaSans.variable}`}
+    >
       <body>
         <a className="skip-link" href="#main">
           Lewati ke isi utama

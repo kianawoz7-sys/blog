@@ -10,35 +10,35 @@ body {
 }
 
 html {
-  scrollbar-color: var(--color-muted) var(--color-paper);
-  scroll-padding-top: var(--space-3xl);
+  scrollbar-color: var(--muted) var(--paper);
+  scroll-padding-top: var(--space-96);
 }
 
 body {
   margin: 0;
-  background: var(--color-paper);
-  color: var(--color-ink);
-  font-family: var(--font-body);
-  font-size: var(--text-md);
-  line-height: 1.6;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-serif);
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
   -webkit-font-smoothing: antialiased;
-  caret-color: var(--color-accent);
+  caret-color: var(--brick);
 }
 
 ::selection {
-  background: color-mix(in oklab, var(--color-accent) 22%, transparent);
-  color: var(--color-ink);
+  background: var(--brick);
+  color: var(--on-dark);
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-focus);
+  outline: 2px solid var(--brick);
   outline-offset: 2px;
 }
 
 a {
   color: inherit;
   text-decoration-thickness: 1px;
-  text-underline-offset: 0.18em;
+  text-underline-offset: 3px;
 }
 
 h1,
@@ -46,7 +46,7 @@ h2,
 h3,
 h4 {
   margin: 0;
-  font-family: var(--font-display);
+  font-family: var(--font-serif);
   font-synthesis: none;
   overflow-wrap: break-word;
   min-width: 0;
@@ -91,7 +91,7 @@ textarea {
 .num,
 .figure,
 td.num {
-  font-variant-numeric: tabular-nums;
+  font-variant-numeric: oldstyle-nums;
 }
 
 .visually-hidden {
@@ -101,25 +101,6 @@ td.num {
   overflow: hidden;
   clip-path: inset(50%);
   white-space: nowrap;
-}
-
-@media (max-width: 64rem) {
-  :root {
-    --gutter: 24px;
-    --section-gap-s: 64px;
-    --section-gap: 88px;
-    --section-gap-l: 104px;
-  }
-}
-
-@media (max-width: 40rem) {
-  :root {
-    --gutter: 16px;
-    --section-gap-s: 48px;
-    --section-gap: 64px;
-    --section-gap-l: 80px;
-    --gap-columns: 16px;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {

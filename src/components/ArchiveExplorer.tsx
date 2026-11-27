@@ -1,8 +1,8 @@
 "use client";
 
-import Link from "next/link";
 import { useMemo, useState } from "react";
 import { ARTICLES, RUBRIC_OPTIONS } from "@/data/articles";
+import { ArticleListCard } from "@/components/ArticleListCard";
 
 const YEARS = Array.from(new Set(ARTICLES.map((a) => a.year))).sort((a, b) => b - a);
 
@@ -74,7 +74,7 @@ export function ArchiveExplorer() {
           <input
             id="archive-keyword-input"
             type="search"
-            className="field-input"
+            className="field-input archive-keyword-input"
             placeholder="Saring judul atau penulis…"
             value={keyword}
             onChange={(e) => setKeyword(e.target.value)}
@@ -82,37 +82,18 @@ export function ArchiveExplorer() {
         </div>
       </div>
 
-      <div
-        style={{
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "space-between",
-          gap: "var(--space-md)",
-          marginBottom: "var(--space-sm)",
-          fontFamily: "var(--font-display)",
-          fontSize: "var(--text-xs)",
-          color: "var(--color-muted)",
-        }}
-      >
-        <p className="num">
+      <div className="archive-status">
+        <p className="archive-status__count">
           Menampilkan {filtered.length} dari {ARTICLES.length} tulisan arsip pilihan
         </p>
         {isFiltered && (
           <button
             type="button"
+            className="archive-reset-btn"
             onClick={() => {
               setActiveRubric("Semua");
               setSelectedYear("all");
               setKeyword("");
-            }}
-            style={{
-              background: "transparent",
-              border: 0,
-              color: "var(--color-accent)",
-              fontWeight: 600,
-              textDecoration: "underline",
-              cursor: "pointer",
-              padding: 0,
             }}
           >
             Atur ulang filter
@@ -121,8 +102,8 @@ export function ArchiveExplorer() {
       </div>
 
       {filtered.length === 0 ? (
-        <div style={{ paddingBlock: "var(--space-xl)" }}>
-          <p style={{ color: "var(--color-ink-2)", marginBottom: "var(--space-md)" }}>
+        <div className="archive-empty">
+          <p className="archive-empty__text">
             Tidak ada tulisan yang cocok dengan gabungan rubrik dan kata kunci tersebut.
           </p>
           <button
@@ -138,26 +119,9 @@ export function ArchiveExplorer() {
           </button>
         </div>
       ) : (
-        <div className="archive-ledger">
+        <div className="article-card-grid">
           {filtered.map((article) => (
-            <Link
-              key={article.slug}
-              href={`/tulisan/${article.slug}`}
-              className="ledger-row"
-            >
-              <time dateTime={article.published} className="ledger-row__year">
-                {article.year}
-              </time>
-              <div style={{ minWidth: 0 }}>
-                <h3 className="ledger-row__title">{article.title}</h3>
-                <p className="ledger-row__excerpt">{article.excerpt}</p>
-              </div>
-              <div className="ledger-row__meta">
-                <span>{article.rubric}</span>
-                <span>{article.author}</span>
-                <span className="num">{article.commentsCount} komentar</span>
-              </div>
-            </Link>
+            <ArticleListCard key={article.slug} article={article} />
           ))}
         </div>
       )}

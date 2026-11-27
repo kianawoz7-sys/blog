@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ExternalLink } from "lucide-react";
@@ -53,78 +54,25 @@ export default async function ArticlePage({
     <>
       <ReadingProgressBar />
 
-      <article style={{ paddingBlock: "var(--space-xl) var(--space-3xl)" }}>
+      <article className="article-page">
         <div className="container">
-          <nav
-            aria-label="Jejak halaman"
-            style={{
-              display: "flex",
-              flexWrap: "wrap",
-              alignItems: "center",
-              gap: "var(--space-sm)",
-              marginBottom: "var(--space-lg)",
-              fontFamily: "var(--font-display)",
-              fontSize: "var(--text-sm)",
-              color: "var(--color-muted)",
-            }}
-          >
-            <Link
-              href="/"
-              style={{
-                display: "inline-flex",
-                alignItems: "center",
-                gap: "var(--space-2xs)",
-                textDecoration: "none",
-                color: "var(--color-ink-2)",
-              }}
-            >
-              <ArrowLeft size={16} strokeWidth={1.75} aria-hidden="true" />
+          <nav aria-label="Jejak halaman" className="article-breadcrumb">
+            <Link href="/" className="article-breadcrumb__link">
+              <ArrowLeft size={16} strokeWidth={1.5} aria-hidden="true" />
               <span>Kembali ke beranda</span>
             </Link>
             <span aria-hidden="true">/</span>
-            <Link href="/#arsip-tulisan" style={{ textDecoration: "none" }}>
+            <Link href="/#arsip-tulisan" className="article-breadcrumb__link">
               {article.rubric}
             </Link>
           </nav>
 
-          <header
-            style={{
-              maxWidth: "56rem",
-              marginBottom: "var(--space-xl)",
-            }}
-          >
-            <h1
-              style={{
-                fontSize: "var(--text-display-s)",
-                fontWeight: 700,
-                lineHeight: 1.08,
-                letterSpacing: "var(--tracking-display)",
-                marginBottom: "var(--space-md)",
-                maxWidth: "24ch",
-              }}
-            >
-              {article.title}
-            </h1>
+          <header className="article-header">
+            <h1 className="article-title">{article.title}</h1>
 
-            <p
-              style={{
-                fontSize: "var(--text-lead)",
-                lineHeight: 1.6,
-                color: "var(--color-ink-2)",
-                maxWidth: "60ch",
-                marginBottom: "var(--space-lg)",
-              }}
-            >
-              {article.excerpt}
-            </p>
+            <p className="article-excerpt">{article.excerpt}</p>
 
-            <div
-              className="meta-row"
-              style={{
-                paddingTop: "var(--space-md)",
-                borderTop: "var(--rule-hair) solid var(--color-rule)",
-              }}
-            >
+            <div className="meta-row article-meta">
               <span className="rubric-tag">{article.rubric}</span>
               <span>Ditulis oleh {article.author}</span>
               <time dateTime={article.published}>{article.publishedLabel}</time>
@@ -133,39 +81,28 @@ export default async function ArticlePage({
             </div>
           </header>
 
-          <figure
-            style={{
-              margin: "0 0 var(--space-2xl)",
-            }}
-          >
-            <div
-              className="archival-frame"
-              style={{ aspectRatio: "16 / 9", maxHeight: "620px" }}
-            >
-              <img
-                src={article.heroImage.src}
-                alt={article.heroImage.alt}
-                width={article.heroImage.width}
-                height={article.heroImage.height}
-                fetchPriority="high"
-              />
-            </div>
-            <figcaption
-              style={{
-                marginTop: "var(--space-sm)",
-                fontFamily: "var(--font-display)",
-                fontSize: "var(--text-xs)",
-                color: "var(--color-ink-2)",
-                maxWidth: "75ch",
-              }}
-            >
-              {article.heroImage.caption}
-              {article.heroImage.credit ? ` (${article.heroImage.credit})` : ""}
-            </figcaption>
-          </figure>
+          <div className="framed-photo-panel article-hero-panel">
+            <figure className="framed-photo-figure framed-photo-figure--article">
+              <div className="framed-photo framed-photo--natural">
+                <Image
+                  src={article.heroImage.src}
+                  alt={article.heroImage.alt}
+                  width={article.heroImage.width}
+                  height={article.heroImage.height}
+                  sizes="(min-width: 768px) 960px, 100vw"
+                  priority
+                  className="article-natural-img"
+                />
+              </div>
+              <figcaption className="photo-caption">
+                {article.heroImage.caption}
+                {article.heroImage.credit ? ` · ${article.heroImage.credit}` : ""}
+              </figcaption>
+            </figure>
+          </div>
 
           <div className="article-layout">
-            <div>
+            <div className="article-main">
               <div className="article-prose">
                 {article.body.map((paragraph, index) => (
                   <p
@@ -178,33 +115,11 @@ export default async function ArticlePage({
               </div>
 
               {!article.isFullArchive && (
-                <div
-                  style={{
-                    marginBlock: "var(--space-xl)",
-                    padding: "var(--space-lg)",
-                    background: "var(--color-paper-2)",
-                    borderRadius: "var(--radius-card)",
-                    maxWidth: "66ch",
-                  }}
-                >
-                  <p
-                    style={{
-                      fontFamily: "var(--font-display)",
-                      fontSize: "var(--text-sm)",
-                      color: "var(--color-ink)",
-                      marginBottom: "var(--space-xs)",
-                      fontWeight: 600,
-                    }}
-                  >
+                <div className="article-notice">
+                  <p className="article-notice__title">
                     Ringkasan arsip untuk pratinjau demo
                   </p>
-                  <p
-                    style={{
-                      fontSize: "var(--text-sm)",
-                      color: "var(--color-ink-2)",
-                      marginBottom: "var(--space-sm)",
-                    }}
-                  >
+                  <p className="article-notice__body">
                     Pada tahap migrasi penuh dari Blogger, seluruh teks lengkap, foto,
                     dan arsip komentar historis akan dipindahkan utuh tanpa kehilangan
                     tautan lama.
@@ -213,10 +128,10 @@ export default async function ArticlePage({
                     href={article.originalUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="editorial-link"
+                    className="article-inline-link"
                   >
                     <span>Baca naskah asli di banjoemas.com</span>
-                    <ExternalLink size={15} strokeWidth={1.75} aria-hidden="true" />
+                    <ExternalLink size={15} strokeWidth={1.5} aria-hidden="true" />
                   </a>
                 </div>
               )}
@@ -234,35 +149,9 @@ export default async function ArticlePage({
               )}
 
               {article.notes && article.notes.length > 0 && (
-                <section
-                  style={{
-                    marginBlock: "var(--space-xl)",
-                    padding: "var(--space-lg)",
-                    background: "var(--color-paper-2)",
-                    borderRadius: "var(--radius-card)",
-                    maxWidth: "66ch",
-                  }}
-                >
-                  <h2
-                    style={{
-                      fontSize: "var(--text-lg)",
-                      fontWeight: 700,
-                      marginBottom: "var(--space-sm)",
-                    }}
-                  >
-                    Catatan penulis dan arsip
-                  </h2>
-                  <ul
-                    style={{
-                      margin: 0,
-                      paddingLeft: "var(--space-lg)",
-                      display: "flex",
-                      flexDirection: "column",
-                      gap: "var(--space-xs)",
-                      fontSize: "var(--text-sm)",
-                      color: "var(--color-ink-2)",
-                    }}
-                  >
+                <section className="article-notes">
+                  <h2 className="article-subheading">Catatan penulis dan arsip</h2>
+                  <ul className="article-notes__list">
                     {article.notes.map((note) => (
                       <li key={note}>{note}</li>
                     ))}
@@ -271,32 +160,9 @@ export default async function ArticlePage({
               )}
 
               {article.citations && article.citations.length > 0 && (
-                <section
-                  style={{
-                    marginBlock: "var(--space-xl)",
-                    maxWidth: "66ch",
-                  }}
-                >
-                  <h2
-                    style={{
-                      fontSize: "var(--text-lg)",
-                      fontWeight: 700,
-                      marginBottom: "var(--space-sm)",
-                    }}
-                  >
-                    Sumber dan referensi
-                  </h2>
-                  <ol
-                    style={{
-                      margin: 0,
-                      paddingLeft: "var(--space-lg)",
-                      display: "flex",
-                      flexDirection: "column",
-                      gap: "var(--space-xs)",
-                      fontSize: "var(--text-sm)",
-                      color: "var(--color-ink-2)",
-                    }}
-                  >
+                <section className="article-citations">
+                  <h2 className="article-subheading">Sumber dan referensi</h2>
+                  <ol className="article-citations__list">
                     {article.citations.map((citation) => (
                       <li key={citation}>{citation}</li>
                     ))}
@@ -312,55 +178,24 @@ export default async function ArticlePage({
 
             <aside className="article-aside" aria-label="Informasi dan bacaan terkait">
               <div className="aside-block">
-                <h2
-                  style={{
-                    fontSize: "var(--text-lg)",
-                    fontWeight: 700,
-                    marginBottom: "var(--space-md)",
-                  }}
-                >
-                  Keterangan arsip
-                </h2>
+                <h2 className="article-aside-heading">Keterangan arsip</h2>
 
-                <dl
-                  style={{
-                    display: "grid",
-                    gap: "var(--space-sm)",
-                    margin: "0 0 var(--space-lg)",
-                    fontFamily: "var(--font-display)",
-                    fontSize: "var(--text-sm)",
-                  }}
-                >
+                <dl className="article-aside-dl">
                   <div>
-                    <dt style={{ color: "var(--color-muted)", fontWeight: 600 }}>
-                      Penulis
-                    </dt>
-                    <dd style={{ margin: "2px 0 0", color: "var(--color-ink)" }}>
-                      {article.author}
-                    </dd>
+                    <dt>Penulis</dt>
+                    <dd>{article.author}</dd>
                   </div>
                   <div>
-                    <dt style={{ color: "var(--color-muted)", fontWeight: 600 }}>
-                      Tanggal terbit
-                    </dt>
-                    <dd style={{ margin: "2px 0 0", color: "var(--color-ink)" }}>
+                    <dt>Tanggal terbit</dt>
+                    <dd>
                       <time dateTime={article.published}>
                         {article.publishedLabel}
                       </time>
                     </dd>
                   </div>
                   <div>
-                    <dt style={{ color: "var(--color-muted)", fontWeight: 600 }}>
-                      Rubrik dan label
-                    </dt>
-                    <dd
-                      style={{
-                        margin: "6px 0 0",
-                        display: "flex",
-                        flexWrap: "wrap",
-                        gap: "var(--space-2xs)",
-                      }}
-                    >
+                    <dt>Rubrik dan label</dt>
+                    <dd className="article-aside-tags">
                       {article.labels.map((label) => (
                         <span key={label} className="rubric-tag">
                           {label}
@@ -369,19 +204,16 @@ export default async function ArticlePage({
                     </dd>
                   </div>
                   <div>
-                    <dt style={{ color: "var(--color-muted)", fontWeight: 600 }}>
-                      Publikasi asli
-                    </dt>
-                    <dd style={{ margin: "2px 0 0" }}>
+                    <dt>Publikasi asli</dt>
+                    <dd>
                       <a
                         href={article.originalUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="editorial-link"
-                        style={{ fontSize: "var(--text-xs)" }}
+                        className="article-inline-link"
                       >
                         <span>Arsip banjoemas.com</span>
-                        <ExternalLink size={14} strokeWidth={1.75} aria-hidden="true" />
+                        <ExternalLink size={14} strokeWidth={1.5} aria-hidden="true" />
                       </a>
                     </dd>
                   </div>
@@ -395,27 +227,14 @@ export default async function ArticlePage({
                 />
               </div>
 
-              <div
-                style={{
-                  paddingTop: "var(--space-md)",
-                  borderTop: "var(--rule-hair) solid var(--color-rule)",
-                }}
-              >
-                <h2
-                  style={{
-                    fontSize: "var(--text-lg)",
-                    fontWeight: 700,
-                    marginBottom: "var(--space-md)",
-                  }}
-                >
-                  Baca juga
-                </h2>
+              <div className="article-related">
+                <h2 className="article-aside-heading">Baca juga</h2>
                 <ul className="shelf-list">
                   {related.map((item) => (
                     <li key={item.slug}>
                       <Link
                         href={`/tulisan/${item.slug}`}
-                        style={{ flexDirection: "column", gap: "var(--space-2xs)" }}
+                        className="article-related__link"
                       >
                         <span className="shelf-list__title">{item.title}</span>
                         <span className="shelf-list__date">

@@ -103,7 +103,7 @@ export function SiteHeader() {
               onClick={() => setSearchOpen(true)}
               aria-label="Buka pencarian arsip"
             >
-              <Search size={18} strokeWidth={1.75} aria-hidden="true" />
+              <Search size={18} strokeWidth={1.5} aria-hidden="true" />
               <span className="hidden sm:inline">Cari</span>
             </button>
             <button
@@ -115,9 +115,9 @@ export function SiteHeader() {
               aria-label={mobileOpen ? "Tutup menu navigasi" : "Buka menu navigasi"}
             >
               {mobileOpen ? (
-                <X size={20} strokeWidth={1.75} aria-hidden="true" />
+                <X size={20} strokeWidth={1.5} aria-hidden="true" />
               ) : (
-                <Menu size={20} strokeWidth={1.75} aria-hidden="true" />
+                <Menu size={20} strokeWidth={1.5} aria-hidden="true" />
               )}
             </button>
           </div>
@@ -127,28 +127,15 @@ export function SiteHeader() {
           <nav
             id="mobile-nav-drawer"
             aria-label="Navigasi seluler"
-            style={{
-              borderTop: "var(--rule-hair) solid var(--color-rule)",
-              background: "var(--color-paper)",
-              paddingBlock: "var(--space-md)",
-            }}
+            className="mobile-nav-drawer"
           >
-            <div
-              className="container"
-              style={{ display: "flex", flexDirection: "column", gap: "var(--space-xs)" }}
-            >
+            <div className="container mobile-nav-drawer__list">
               {NAV_ITEMS.map((item) => (
                 <Link
                   key={item.href}
                   href={item.href}
                   onClick={() => setMobileOpen(false)}
-                  style={{
-                    fontFamily: "var(--font-display)",
-                    fontSize: "var(--text-md)",
-                    fontWeight: 600,
-                    paddingBlock: "var(--space-xs)",
-                    textDecoration: "none",
-                  }}
+                  className="mobile-nav-link"
                 >
                   {item.label}
                 </Link>
@@ -169,29 +156,17 @@ export function SiteHeader() {
           }}
         >
           <div className="modal-panel">
-            <div
-              style={{
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "space-between",
-                gap: "var(--space-md)",
-                marginBottom: "var(--space-md)",
-              }}
-            >
-              <h2
-                id="search-modal-title"
-                style={{ fontSize: "var(--text-xl)", fontWeight: 700 }}
-              >
+            <div className="modal-panel__head">
+              <h2 id="search-modal-title" className="search-modal__title">
                 Cari tulisan dan arsip Banyumas Raya
               </h2>
               <button
                 type="button"
-                className="btn-quiet"
-                style={{ minHeight: "40px", paddingInline: "var(--space-sm)" }}
+                className="btn-quiet modal-close-btn"
                 onClick={() => setSearchOpen(false)}
                 aria-label="Tutup jendela pencarian"
               >
-                <X size={18} strokeWidth={1.75} aria-hidden="true" />
+                <X size={18} strokeWidth={1.5} aria-hidden="true" />
                 <span>Tutup</span>
               </button>
             </div>
@@ -203,75 +178,36 @@ export function SiteHeader() {
               ref={inputRef}
               id="global-archive-search"
               type="search"
-              className="field-input"
-              style={{ width: "100%", minHeight: "48px" }}
+              className="field-input search-modal__input"
               placeholder="Ketik judul, tokoh, tahun, atau tempat (mis. Hotel Besar, Nopia, Klampok)…"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
             />
 
-            <p
-              style={{
-                fontFamily: "var(--font-display)",
-                fontSize: "var(--text-xs)",
-                color: "var(--color-muted)",
-                marginTop: "var(--space-sm)",
-                marginBottom: "var(--space-sm)",
-              }}
-            >
+            <p className="search-modal__status">
               {query.trim()
                 ? `Ditemukan ${results.length} tulisan yang sesuai.`
                 : "Menampilkan tulisan terbaru dari arsip Banjoemas.com."}
             </p>
 
             {results.length === 0 ? (
-              <p
-                style={{
-                  paddingBlock: "var(--space-lg)",
-                  color: "var(--color-ink-2)",
-                  fontSize: "var(--text-sm)",
-                }}
-              >
+              <p className="search-modal__empty">
                 Belum ada tulisan yang cocok dengan kata kunci tersebut. Coba cari
                 “Purwokerto”, “Purbalingga”, “Bupati”, atau “Pabrik Gula”.
               </p>
             ) : (
-              <ul
-                style={{
-                  listStyle: "none",
-                  margin: 0,
-                  padding: 0,
-                  borderTop: "var(--rule-hair) solid var(--color-rule)",
-                }}
-              >
+              <ul className="search-modal__list">
                 {results.map((article) => (
-                  <li
-                    key={article.slug}
-                    style={{ borderBottom: "var(--rule-hair) solid var(--color-rule)" }}
-                  >
+                  <li key={article.slug} className="search-modal__item">
                     <Link
                       href={`/tulisan/${article.slug}`}
                       onClick={() => setSearchOpen(false)}
-                      style={{
-                        display: "block",
-                        paddingBlock: "var(--space-sm)",
-                        textDecoration: "none",
-                      }}
+                      className="search-result-link"
                     >
-                      <div
-                        style={{
-                          fontFamily: "var(--font-display)",
-                          fontWeight: 700,
-                          fontSize: "var(--text-md)",
-                          color: "var(--color-ink)",
-                        }}
-                      >
+                      <div className="search-result-link__title">
                         {article.title}
                       </div>
-                      <div
-                        className="meta-row"
-                        style={{ marginTop: "var(--space-2xs)" }}
-                      >
+                      <div className="meta-row search-result-link__meta">
                         <time dateTime={article.published}>{article.publishedLabel}</time>
                         <span>{article.author}</span>
                         <span>{article.rubric}</span>

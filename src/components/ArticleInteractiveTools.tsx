@@ -1,7 +1,8 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useState } from "react";
-import { Check, Copy, Maximize2, X } from "lucide-react";
+import { Check, Copy, X } from "lucide-react";
 import type { ArticlePhoto } from "@/data/articles";
 
 export function ReadingProgressBar() {
@@ -47,108 +48,47 @@ export function ThenAndNowCompare({
   return (
     <section
       aria-label="Pembanding foto arsip dulu dan kini"
-      style={{
-        marginBlock: "var(--space-xl)",
-        paddingBlock: "var(--space-lg)",
-        borderTop: "var(--rule-hair) solid var(--color-rule)",
-        borderBottom: "var(--rule-hair) solid var(--color-rule)",
-        userSelect: "none",
-      }}
+      className="article-compare"
     >
-      <h2
-        style={{
-          fontSize: "var(--text-xl)",
-          fontWeight: 700,
-          marginBottom: "var(--space-xs)",
-        }}
-      >
+      <h2 className="article-subheading">
         Perbandingan dokumentasi dulu dan kini
       </h2>
-      <p
-        style={{
-          fontSize: "var(--text-sm)",
-          color: "var(--color-ink-2)",
-          marginBottom: "var(--space-md)",
-          maxWidth: "60ch",
-        }}
-      >
-        {note}
-      </p>
+      <p className="article-compare__note">{note}</p>
 
       <div
-        style={{
-          position: "relative",
-          aspectRatio: "640 / 462",
-          overflow: "hidden",
-          borderRadius: "var(--radius-card)",
-          background: "var(--color-paper-2)",
-          userSelect: "none",
-        }}
+        className="article-compare__stage"
+        style={{ aspectRatio: `${before.width} / ${before.height}` }}
       >
-        <img
+        <Image
           src={after.src}
           alt={after.alt}
-          width={after.width}
-          height={after.height}
-          style={{
-            position: "absolute",
-            inset: 0,
-            width: "100%",
-            height: "100%",
-            objectFit: "cover",
-          }}
-        />
-        <img
-          src={before.src}
-          alt={before.alt}
-          width={before.width}
-          height={before.height}
-          style={{
-            position: "absolute",
-            inset: 0,
-            width: "100%",
-            height: "100%",
-            objectFit: "cover",
-            clipPath: `inset(0 ${100 - split}% 0 0)`,
-          }}
+          fill
+          sizes="(min-width: 768px) 704px, 100vw"
+          loading="lazy"
+          className="before-after__img"
         />
         <div
-          aria-hidden="true"
-          style={{
-            position: "absolute",
-            inset: 0,
-            transform: `translateX(${split}%)`,
-            pointerEvents: "none",
-          }}
+          className="before-after__before-layer"
+          style={{ clipPath: `inset(0 ${100 - split}% 0 0)` }}
         >
-          <div
-            style={{
-              width: "2px",
-              height: "100%",
-              background: "var(--color-paper)",
-              boxShadow: "var(--shadow-divider)",
-            }}
+          <Image
+            src={before.src}
+            alt={before.alt}
+            fill
+            sizes="(min-width: 768px) 704px, 100vw"
+            loading="lazy"
+            className="before-after__img"
           />
         </div>
+        <div
+          aria-hidden="true"
+          className="before-after__divider"
+          style={{ left: `${split}%` }}
+        />
       </div>
 
-      <div
-        style={{
-          display: "flex",
-          flexDirection: "column",
-          gap: "var(--space-xs)",
-          marginTop: "var(--space-md)",
-        }}
-      >
-        <label
-          htmlFor="then-now-slider"
-          style={{
-            fontFamily: "var(--font-display)",
-            fontSize: "var(--text-xs)",
-            fontWeight: 600,
-            color: "var(--color-ink-2)",
-          }}
-        >
+      <div className="article-compare__controls">
+        <label htmlFor="then-now-slider" className="form-label">
           Geser posisi perbandingan foto (kiri: arsip lama, kanan: kondisi terkini)
         </label>
         <input
@@ -158,20 +98,13 @@ export function ThenAndNowCompare({
           max={95}
           value={split}
           onChange={(e) => setSplit(Number(e.target.value))}
-          style={{ width: "100%", accentColor: "var(--color-accent)" }}
+          className="article-compare__range"
         />
-        <div
-          style={{
-            display: "grid",
-            gridTemplateColumns: "repeat(2, minmax(0, 1fr))",
-            gap: "var(--space-md)",
-            fontFamily: "var(--font-display)",
-            fontSize: "var(--text-xs)",
-            color: "var(--color-muted)",
-          }}
-        >
-          <span>{before.caption}</span>
-          <span style={{ textAlign: "right" }}>{after.caption}</span>
+        <div className="before-after__captions">
+          <span className="photo-caption">{before.caption}</span>
+          <span className="photo-caption before-after__caption-right">
+            {after.caption}
+          </span>
         </div>
       </div>
     </section>
@@ -181,9 +114,11 @@ export function ThenAndNowCompare({
 export function ArchivalGallery({
   photos,
   heading = "Dokumentasi dan arsip visual",
+  framed = false,
 }: {
   photos: ArticlePhoto[];
   heading?: string;
+  framed?: boolean;
 }) {
   const [selected, setSelected] = useState<ArticlePhoto | null>(null);
 
@@ -199,88 +134,84 @@ export function ArchivalGallery({
   if (photos.length === 0) return null;
 
   return (
-    <section style={{ marginBlock: "var(--space-xl)" }}>
-      <h2
-        style={{
-          fontSize: "var(--text-xl)",
-          fontWeight: 700,
-          marginBottom: "var(--space-md)",
-        }}
-      >
-        {heading}
-      </h2>
+    <section className={framed ? "framed-photo-panel" : "article-gallery"}>
+      {framed ? (
+        <h2 className="section-heading-ruled framed-photo-panel__heading">
+          <span className="section-heading-ruled__text">{heading}</span>
+        </h2>
+      ) : (
+        <h2 className="article-subheading">{heading}</h2>
+      )}
 
-      <div
-        className={
-          photos.length === 1
-            ? "gallery-grid gallery-grid--single"
-            : photos.length === 3
-              ? "gallery-grid gallery-grid--three"
-              : "gallery-grid"
-        }
-      >
-        {photos.map((photo) => (
-          <figure key={photo.src} style={{ margin: 0 }}>
-            <button
-              type="button"
-              onClick={() => setSelected(photo)}
-              aria-label={`Perbesar foto arsip: ${photo.alt}`}
-              style={{
-                display: "block",
-                width: "100%",
-                padding: 0,
-                border: 0,
-                background: "transparent",
-                cursor: "zoom-in",
-                textAlign: "left",
-              }}
-            >
-              <div
-                className="archival-frame"
-                style={{ aspectRatio: "4 / 3", position: "relative" }}
+      {framed ? (
+        <div
+          className={
+            photos.length === 1
+              ? "gallery-grid gallery-grid--single"
+              : photos.length === 3
+                ? "gallery-grid gallery-grid--three"
+                : "gallery-grid"
+          }
+        >
+          {photos.map((photo) => (
+            <figure key={photo.src} className="framed-photo-figure">
+              <button
+                type="button"
+                onClick={() => setSelected(photo)}
+                aria-label={`Perbesar foto arsip: ${photo.alt}`}
+                className="framed-photo-trigger"
               >
-                <img
-                  src={photo.src}
-                  alt={photo.alt}
-                  width={photo.width}
-                  height={photo.height}
-                  loading="lazy"
-                />
-                <span
-                  aria-hidden="true"
-                  style={{
-                    position: "absolute",
-                    right: "var(--space-xs)",
-                    bottom: "var(--space-xs)",
-                    display: "inline-flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    width: "32px",
-                    height: "32px",
-                    borderRadius: "var(--radius-card)",
-                    background: "var(--color-mast-bg)",
-                    color: "var(--color-mast-ink)",
-                  }}
-                >
-                  <Maximize2 size={16} strokeWidth={1.75} />
-                </span>
-              </div>
-            </button>
-            <figcaption
-              style={{
-                marginTop: "var(--space-xs)",
-                fontFamily: "var(--font-display)",
-                fontSize: "var(--text-xs)",
-                lineHeight: 1.5,
-                color: "var(--color-ink-2)",
-              }}
-            >
-              {photo.caption}
-              {photo.credit ? ` (${photo.credit})` : ""}
-            </figcaption>
-          </figure>
-        ))}
-      </div>
+                <div className="framed-photo">
+                  <div className="framed-photo__inner">
+                    <Image
+                      src={photo.src}
+                      alt={photo.alt}
+                      width={photo.width}
+                      height={photo.height}
+                      sizes="(min-width: 768px) 520px, 100vw"
+                      loading="lazy"
+                      className="framed-photo__img"
+                    />
+                  </div>
+                </div>
+              </button>
+              <figcaption className="photo-caption">
+                {photo.caption}
+                {photo.credit ? ` · ${photo.credit}` : ""}
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      ) : (
+        <div className="article-gallery__stack">
+          {photos.map((photo) => (
+            <figure key={photo.src} className="article-figure">
+              <button
+                type="button"
+                onClick={() => setSelected(photo)}
+                aria-label={`Perbesar foto arsip: ${photo.alt}`}
+                className="framed-photo-trigger"
+              >
+                <div className="article-figure__frame">
+                  <Image
+                    src={photo.src}
+                    alt={photo.alt}
+                    width={photo.width}
+                    height={photo.height}
+                    sizes="(min-width: 768px) 720px, 100vw"
+                    loading="lazy"
+                    className="article-natural-img"
+                  />
+                </div>
+              </button>
+              <figcaption className="photo-caption">
+                {photo.caption}
+                {photo.credit ? ` · ${photo.credit}` : ""}
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      )}
 
       {selected && (
         <div
@@ -292,59 +223,30 @@ export function ArchivalGallery({
             if (e.target === e.currentTarget) setSelected(null);
           }}
         >
-          <div className="modal-panel" style={{ maxWidth: "58rem" }}>
-            <div
-              style={{
-                display: "flex",
-                justifyContent: "space-between",
-                alignItems: "center",
-                gap: "var(--space-md)",
-                marginBottom: "var(--space-md)",
-              }}
-            >
-              <p
-                style={{
-                  fontFamily: "var(--font-display)",
-                  fontSize: "var(--text-sm)",
-                  fontWeight: 600,
-                }}
-              >
-                Pratinjau arsip visual
-              </p>
+          <div className="modal-panel modal-panel--wide">
+            <div className="modal-panel__head">
+              <p className="modal-panel__label">Pratinjau arsip visual</p>
               <button
                 type="button"
-                className="btn-quiet"
-                style={{ minHeight: "40px", paddingInline: "var(--space-sm)" }}
+                className="btn-quiet modal-close-btn"
                 onClick={() => setSelected(null)}
                 aria-label="Tutup pratinjau foto"
               >
-                <X size={18} strokeWidth={1.75} aria-hidden="true" />
+                <X size={18} strokeWidth={1.5} aria-hidden="true" />
                 <span>Tutup</span>
               </button>
             </div>
-            <img
+            <Image
               src={selected.src}
               alt={selected.alt}
               width={selected.width}
               height={selected.height}
-              style={{
-                width: "100%",
-                maxHeight: "72dvh",
-                objectFit: "contain",
-                background: "var(--color-paper-2)",
-                borderRadius: "var(--radius-card)",
-              }}
+              sizes="(min-width: 768px) 900px, 100vw"
+              className="modal-lightbox-img"
             />
-            <p
-              style={{
-                marginTop: "var(--space-sm)",
-                fontFamily: "var(--font-display)",
-                fontSize: "var(--text-xs)",
-                color: "var(--color-ink-2)",
-              }}
-            >
+            <p className="photo-caption modal-lightbox-caption">
               {selected.caption}
-              {selected.credit ? ` (${selected.credit})` : ""}
+              {selected.credit ? ` · ${selected.credit}` : ""}
             </p>
           </div>
         </div>
@@ -434,30 +336,12 @@ export function DemoCommentForm({
   return (
     <section
       aria-labelledby="diskusi-heading"
-      style={{
-        marginTop: "var(--space-2xl)",
-        paddingTop: "var(--space-xl)",
-        borderTop: "var(--rule-hair) solid var(--color-rule)",
-      }}
+      className="article-comments"
     >
-      <h2
-        id="diskusi-heading"
-        style={{
-          fontSize: "var(--text-2xl)",
-          fontWeight: 700,
-          marginBottom: "var(--space-xs)",
-        }}
-      >
+      <h2 id="diskusi-heading" className="article-comments__heading">
         Diskusi pembaca
       </h2>
-      <p
-        style={{
-          fontSize: "var(--text-sm)",
-          color: "var(--color-ink-2)",
-          marginBottom: "var(--space-lg)",
-          maxWidth: "60ch",
-        }}
-      >
+      <p className="article-comments__lead">
         Arsip tulisan “{articleTitle}” tercatat memiliki{" "}
         <span className="num">{commentsCount}</span> komentar pada publikasi asli
         Banjoemas.com. Bagikan koreksi arsip, kenangan keluarga, atau tambahan data
@@ -468,24 +352,10 @@ export function DemoCommentForm({
         data-endpoint=""
         noValidate
         onSubmit={handleSubmit}
-        style={{
-          display: "flex",
-          flexDirection: "column",
-          gap: "var(--space-md)",
-          maxWidth: "42rem",
-        }}
+        className="editorial-form article-comments__form"
       >
         <div>
-          <label
-            htmlFor="comment-name"
-            style={{
-              display: "block",
-              fontFamily: "var(--font-display)",
-              fontSize: "var(--text-sm)",
-              fontWeight: 600,
-              marginBottom: "var(--space-2xs)",
-            }}
-          >
+          <label htmlFor="comment-name" className="form-label">
             Nama pembaca
           </label>
           <input
@@ -493,8 +363,7 @@ export function DemoCommentForm({
             name="name"
             type="text"
             autoComplete="name"
-            className="field-input"
-            style={{ width: "100%", minHeight: "48px" }}
+            className="field-input field-input--full"
             value={name}
             onChange={(e) => setName(e.target.value)}
             aria-invalid={Boolean(error && name.trim().length < 2)}
@@ -503,28 +372,14 @@ export function DemoCommentForm({
         </div>
 
         <div>
-          <label
-            htmlFor="comment-body"
-            style={{
-              display: "block",
-              fontFamily: "var(--font-display)",
-              fontSize: "var(--text-sm)",
-              fontWeight: 600,
-              marginBottom: "var(--space-2xs)",
-            }}
-          >
+          <label htmlFor="comment-body" className="form-label">
             Catatan atau tanggapan
           </label>
           <textarea
             id="comment-body"
             name="comment"
             rows={4}
-            className="field-input"
-            style={{
-              width: "100%",
-              paddingBlock: "var(--space-sm)",
-              lineHeight: 1.55,
-            }}
+            className="field-input field-textarea"
             value={comment}
             onChange={(e) => setComment(e.target.value)}
             aria-invalid={Boolean(error && comment.trim().length < 10)}
@@ -537,11 +392,8 @@ export function DemoCommentForm({
             Kirim tanggapan
           </button>
           <p
-            className="form-helper"
+            className={error ? "form-helper form-helper--error" : "form-helper"}
             aria-live="polite"
-            style={{
-              color: error ? "var(--color-error)" : "var(--color-ink-2)",
-            }}
           >
             {error || notice}
           </p>
