@@ -1,0 +1,89 @@
+:root {
+  --space-3xs: 2px;
+  --space-2xs: 4px;
+  --space-xs: 8px;
+  --space-sm: 12px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 40px;
+  --space-2xl: 64px;
+  --space-3xl: 96px;
+  --space-4xl: 144px;
+
+  --text-xs: 0.8125rem;
+  --text-sm: 0.9375rem;
+  --text-md: 1.0625rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.5625rem;
+  --text-2xl: 1.953rem;
+  --text-3xl: 2.441rem;
+  --text-display-s: clamp(2rem, 3vw + 0.75rem, 3.25rem);
+  --text-display: clamp(2.5rem, 4vw + 0.75rem, 4.25rem);
+  --text-section: clamp(2.5rem, 2.2vw + 1.1rem, 3.25rem);
+  --text-title: clamp(1.25rem, 0.7vw + 0.9rem, 1.5625rem);
+  --text-lead: clamp(1.125rem, 0.35vw + 1rem, 1.3125rem);
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in: cubic-bezier(0.7, 0, 0.84, 0);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --dur-long: 420ms;
+
+  --color-paper: oklch(98.2% 0.005 78);
+  --color-paper-2: oklch(94.8% 0.009 78);
+  --color-paper-3: oklch(92.4% 0.013 162);
+  --color-ink: oklch(19.5% 0.012 58);
+  --color-ink-2: oklch(37% 0.012 58);
+  --color-muted: oklch(46.5% 0.012 58);
+  --color-rule: oklch(85.5% 0.010 72);
+
+  --color-mast-bg: oklch(17.5% 0.012 58);
+  --color-mast-ink: oklch(95.5% 0.006 78);
+  --color-mast-muted: oklch(73% 0.010 78);
+  --color-mast-rule: oklch(31% 0.012 58);
+
+  --color-pine: oklch(27% 0.048 162);
+  --color-pine-ink: oklch(96.5% 0.006 162);
+
+  --color-accent: oklch(47.5% 0.115 58);
+  --color-accent-hover: oklch(40.5% 0.115 58);
+  --color-accent-ink: oklch(98.5% 0.004 78);
+  --color-focus: oklch(47.5% 0.18 58);
+  --color-error: oklch(49% 0.18 27);
+  --color-success: oklch(44% 0.11 154);
+
+  --color-scrim-strong: oklch(14% 0.010 58 / 0.88);
+  --color-scrim-mid: oklch(14% 0.010 58 / 0.48);
+  --color-scrim-soft: oklch(14% 0.010 58 / 0.08);
+  --color-backdrop: oklch(14% 0.010 58 / 0.78);
+  --shadow-divider: 0 0 0 1px oklch(19.5% 0.012 58 / 0.45);
+  --shadow-card: 0 1px 2px oklch(19.5% 0.012 58 / 0.06);
+
+  --font-display: "Rethink Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Source Serif 4", Georgia, Cambria, serif;
+  --font-outlier: "Castoro", Georgia, serif;
+
+  --container: 1380px;
+  --gutter: 56px;
+  --gap-columns: 32px;
+  --section-gap-s: 120px;
+  --section-gap: 136px;
+  --section-gap-l: 160px;
+  --banner-height: 68px;
+
+  --z-base: 1;
+  --z-raised: 10;
+  --z-dropdown: 100;
+  --z-sticky: 200;
+  --z-sticky-nav: 300;
+  --z-modal: 400;
+  --z-toast: 500;
+  --z-tooltip: 600;
+
+  --radius-card: 3px;
+  --radius-input: 3px;
+  --radius-pill: 999px;
+  --rule-hair: 1px;
+  --tracking-display: -0.025em;
+}
