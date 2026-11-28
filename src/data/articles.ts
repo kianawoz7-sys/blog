@@ -664,12 +664,16 @@ export function getArticleBySlug(slug: string): Article | undefined {
   return ARTICLES.find((item) => item.slug === slug);
 }
 
-export function getRelatedArticles(currentSlug: string, rubric: string): Article[] {
+export function getRelatedArticles(
+  currentSlug: string,
+  rubric: string,
+  limit = 6
+): Article[] {
   const sameRubric = ARTICLES.filter(
     (item) => item.slug !== currentSlug && item.rubric === rubric
   );
   const others = ARTICLES.filter(
     (item) => item.slug !== currentSlug && item.rubric !== rubric
   );
-  return [...sameRubric, ...others].slice(0, 3);
+  return [...sameRubric, ...others].slice(0, limit);
 }

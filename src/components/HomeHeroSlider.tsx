@@ -142,9 +142,6 @@ export function HomeHeroSlider() {
                 }
               }}
             >
-              <span className="hero-card__kicker">
-                {currentArticle.rubric} · {currentArticle.year}
-              </span>
               <h1 className="hero-card__title">{currentArticle.title}</h1>
             </Link>
 

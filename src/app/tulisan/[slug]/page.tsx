@@ -76,7 +76,6 @@ export default async function ArticlePage({
               <span className="rubric-tag">{article.rubric}</span>
               <span>Ditulis oleh {article.author}</span>
               <time dateTime={article.published}>{article.publishedLabel}</time>
-              <span className="num">Estimasi baca {article.readingMinutes} menit</span>
               <span className="num">{article.commentsCount} komentar</span>
             </div>
           </header>
@@ -203,20 +202,6 @@ export default async function ArticlePage({
                       ))}
                     </dd>
                   </div>
-                  <div>
-                    <dt>Publikasi asli</dt>
-                    <dd>
-                      <a
-                        href={article.originalUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="article-inline-link"
-                      >
-                        <span>Arsip banjoemas.com</span>
-                        <ExternalLink size={14} strokeWidth={1.5} aria-hidden="true" />
-                      </a>
-                    </dd>
-                  </div>
                 </dl>
 
                 <CitationCopyButton
@@ -226,29 +211,49 @@ export default async function ArticlePage({
                   originalUrl={article.originalUrl}
                 />
               </div>
-
-              <div className="article-related">
-                <h2 className="article-aside-heading">Baca juga</h2>
-                <ul className="shelf-list">
-                  {related.map((item) => (
-                    <li key={item.slug}>
-                      <Link
-                        href={`/tulisan/${item.slug}`}
-                        className="article-related__link"
-                      >
-                        <span className="shelf-list__title">{item.title}</span>
-                        <span className="shelf-list__date">
-                          {item.publishedLabel}
-                        </span>
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
             </aside>
           </div>
         </div>
       </article>
+
+      <section
+        className="article-more-band"
+        aria-labelledby="related-articles-heading"
+      >
+        <div className="container">
+          <div className="aeon-strip-head">
+            <h2 id="related-articles-heading" className="aeon-strip-head__label">
+              Baca juga
+            </h2>
+          </div>
+
+          <div className="related-grid">
+            {related.map((item) => (
+              <Link
+                key={item.slug}
+                href={`/tulisan/${item.slug}`}
+                className="related-card"
+              >
+                <div className="related-card__media">
+                  <Image
+                    src={item.heroImage.src}
+                    alt={item.heroImage.alt}
+                    fill
+                    sizes="(min-width: 768px) 346px, 100vw"
+                    loading="lazy"
+                    className="aeon-media-img"
+                  />
+                </div>
+                <div className="related-card__body">
+                  <h3 className="related-card__title">{item.title}</h3>
+                  <p className="related-card__excerpt">{item.excerpt}</p>
+                  <p className="related-card__author">{item.author}</p>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
     </>
   );
 }
