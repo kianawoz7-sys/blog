@@ -3,11 +3,18 @@
 import { useEffect, useRef, useState } from "react";
 
 interface RevealProps {
-  children: React.ReactNode;
+  children?: React.ReactNode;
   className?: string;
+  delayMs?: number;
+  variant?: "slide" | "rule";
 }
 
-export function Reveal({ children, className }: RevealProps) {
+export function Reveal({
+  children,
+  className,
+  delayMs = 0,
+  variant = "slide",
+}: RevealProps) {
   const ref = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
 
@@ -37,10 +44,19 @@ export function Reveal({ children, className }: RevealProps) {
     return () => observer.disconnect();
   }, []);
 
+  const baseClass = variant === "rule" ? "reveal-rule" : "reveal";
+  const style =
+    delayMs > 0
+      ? ({ "--reveal-delay": `${delayMs}ms` } as React.CSSProperties)
+      : undefined;
+
   return (
     <div
       ref={ref}
-      className={`reveal${visible ? " is-visible" : ""}${className ? ` ${className}` : ""}`}
+      style={style}
+      className={`${baseClass}${visible ? " is-visible" : ""}${
+        className ? ` ${className}` : ""
+      }`}
     >
       {children}
     </div>

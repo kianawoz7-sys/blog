@@ -33,11 +33,10 @@ export default function HomePage() {
       {/* 2 Esai Pilihan */}
       <section className="aeon-band">
         <div className="container">
-          <Reveal>
-            <div className="aeon-grid-2">
-              {featured.map((article) => (
+          <div className="aeon-grid-2">
+            {featured.map((article, index) => (
+              <Reveal key={article.slug} delayMs={index * 90}>
                 <Link
-                  key={article.slug}
                   href={`/tulisan/${article.slug}`}
                   className="aeon-card"
                 >
@@ -61,15 +60,16 @@ export default function HomePage() {
                     </p>
                   </div>
                 </Link>
-              ))}
-            </div>
-          </Reveal>
+              </Reveal>
+            ))}
+          </div>
         </div>
       </section>
 
       {/* 3 Catatan Arsip */}
-      <section className="aeon-band aeon-band--ruled">
+      <section className="aeon-band aeon-band--drawn">
         <div className="container">
+          <Reveal variant="rule" className="aeon-drawn-rule" />
           <Reveal>
             <div className="aeon-strip-head">
               <span className="aeon-strip-head__label">Arsip</span>
@@ -78,11 +78,12 @@ export default function HomePage() {
                 <ArrowRight size={15} strokeWidth={1.5} aria-hidden="true" />
               </Link>
             </div>
+          </Reveal>
 
-            <div className="aeon-grid-3">
-              {more.map((article) => (
+          <div className="aeon-grid-3">
+            {more.map((article, index) => (
+              <Reveal key={article.slug} delayMs={index * 80}>
                 <Link
-                  key={article.slug}
                   href={`/tulisan/${article.slug}`}
                   className="aeon-card"
                 >
@@ -104,34 +105,39 @@ export default function HomePage() {
                     </p>
                   </div>
                 </Link>
-              ))}
-            </div>
-          </Reveal>
+              </Reveal>
+            ))}
+          </div>
         </div>
       </section>
 
       {/* 2 Pintu Singkat: Linimasa & Rumah Arsip */}
-      <section className="aeon-band aeon-band--ruled">
+      <section className="aeon-band aeon-band--drawn">
         <div className="container">
+          <Reveal variant="rule" className="aeon-drawn-rule" />
           <nav className="aeon-links" aria-label="Halaman arsip dan linimasa">
-            <Link href="/linimasa" className="aeon-link-row">
-              <span className="aeon-link-row__title">Linimasa 1830–2025</span>
-              <ArrowRight
-                size={18}
-                strokeWidth={1.5}
-                aria-hidden="true"
-                className="home-doorway__icon"
-              />
-            </Link>
-            <Link href="/rumah-arsip" className="aeon-link-row">
-              <span className="aeon-link-row__title">Rumah Arsip</span>
-              <ArrowRight
-                size={18}
-                strokeWidth={1.5}
-                aria-hidden="true"
-                className="home-doorway__icon"
-              />
-            </Link>
+            <Reveal delayMs={0}>
+              <Link href="/linimasa" className="aeon-link-row">
+                <span className="aeon-link-row__title">Linimasa 1830–2025</span>
+                <ArrowRight
+                  size={18}
+                  strokeWidth={1.5}
+                  aria-hidden="true"
+                  className="home-doorway__icon"
+                />
+              </Link>
+            </Reveal>
+            <Reveal delayMs={90}>
+              <Link href="/rumah-arsip" className="aeon-link-row">
+                <span className="aeon-link-row__title">Rumah Arsip</span>
+                <ArrowRight
+                  size={18}
+                  strokeWidth={1.5}
+                  aria-hidden="true"
+                  className="home-doorway__icon"
+                />
+              </Link>
+            </Reveal>
           </nav>
         </div>
       </section>

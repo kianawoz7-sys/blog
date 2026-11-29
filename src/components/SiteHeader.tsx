@@ -231,6 +231,7 @@ export function SiteHeader() {
             <Image
               src={batikOrnament}
               alt=""
+              loading="lazy"
               className="mobile-fs-batik__img"
             />
           </div>
